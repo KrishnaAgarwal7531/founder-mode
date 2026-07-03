@@ -51,9 +51,12 @@ function persist() {
 
 async function kv() {
   const { Redis } = await import("@upstash/redis");
+  // .trim() defends against the extremely common copy-paste artifact of a
+  // trailing newline or stray space ending up in a pasted secret — this
+  // should never be a reason a deployment breaks.
   return new Redis({
-    url: process.env.KV_REST_API_URL!,
-    token: process.env.KV_REST_API_TOKEN!,
+    url: (process.env.KV_REST_API_URL ?? "").trim(),
+    token: (process.env.KV_REST_API_TOKEN ?? "").trim(),
   });
 }
 
